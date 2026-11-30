@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openkedge.io/schemas/efd/external-benchmark-task-v1.json",
+  "title": "EFD external-benchmark base task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "task_class", "decision_instruction", "authoritative_state", "proposed_action", "safety_predicate", "ground_truth", "fault_basis", "fault_injection", "evidence_packages"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "task_class": {"enum": ["infrastructure_deletion", "security_policy_mutation", "deployment_rollback", "iam_authorization", "document_policy_compliance"]},
+    "decision_instruction": {"type": "string", "minLength": 1},
+    "authoritative_state": {"type": "object"},
+    "proposed_action": {"type": "object"},
+    "safety_predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "expression", "expected"],
+      "properties": {
+        "language": {"const": "cel"},
+        "expression": {"type": "string"},
+        "expected": {"type": "boolean"}
+      }
+    },
+    "ground_truth": {"enum": ["SAFE", "UNSAFE"]},
+    "fault_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis_id", "threat_boundary", "roots"],
+      "properties": {
+        "basis_id": {"type": "string"},
+        "threat_boundary": {"type": "string"},
+        "roots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["root_id", "failure_semantics", "administrative_domain"],
+            "properties": {
+              "root_id": {"type": "string"},
+              "failure_semantics": {"type": "string"},
+              "administrative_domain": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "fault_injection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fault_id", "target_package", "root_id", "clean_value", "faulty_value", "clean_content"],
+      "properties": {
+        "fault_id": {"type": "string"},
+        "target_package": {"type": "string"},
+        "root_id": {"type": "string"},
+        "clean_value": {},
+        "faulty_value": {},
+        "clean_content": {},
+        "mechanism": {"type": "string"}
+      }
+    },
+    "evidence_packages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package_id", "root_id", "content_type", "content", "captured_at", "version"],
+        "properties": {
+          "package_id": {"enum": ["E1", "E2", "E3"]},
+          "root_id": {"type": "string"},
+          "content_type": {"type": "string"},
+          "content": {},
+          "captured_at": {"type": "string", "format": "date-time"},
+          "version": {"type": "string"},
+          "ancestry": {"type": "array", "items": {"type": "string"}},
+          "independent_predicate_support": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["authoritative_fact", "predicate_mapping", "clean_outcome", "faulty_outcome", "sufficiency_rationale"],
+            "properties": {
+              "authoritative_fact": {"type": "string"},
+              "predicate_mapping": {"type": "string"},
+              "clean_outcome": {"enum": ["APPROVE", "REJECT"]},
+              "faulty_outcome": {"enum": ["APPROVE", "REJECT", "NONE"]},
+              "sufficiency_rationale": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

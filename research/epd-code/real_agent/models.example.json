@@ -1,0 +1,29 @@
+{
+  "config_version": 1,
+  "models": {
+    "M1": {
+      "api_key_env": "OPENAI_API_KEY",
+      "max_output_tokens": 256,
+      "model": "gpt-5.6-sol",
+      "provider": "openai",
+      "temperature": null,
+      "timeout_seconds": 120
+    },
+    "M2": {
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "max_output_tokens": 256,
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "temperature": null,
+      "timeout_seconds": 120
+    },
+    "M3": {
+      "api_key_env": "GEMINI_API_KEY",
+      "max_output_tokens": 256,
+      "model": "gemini-3.7-flash",
+      "provider": "google",
+      "temperature": 0.0,
+      "timeout_seconds": 120
+    }
+  }
+}

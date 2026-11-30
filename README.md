@@ -91,6 +91,15 @@ The core ideas from the paper are implemented here:
 | Execution Control | `Executor` + `IdentityManager` / execution identity |
 | Evidence Chain | Event store + `ReplayEngine` |
 
+## Research artifacts
+
+| Artifact | Contents |
+| --- | --- |
+| [Epistemic Fault Domains (EFD)](./research/epd-code/README.md) | Exact quorum-failure baselines, a seeded simulator for correlated reviewer failures, and a frozen 120-task external-model benchmark with an endpoint runner. |
+| [Provenance-Isolated Epistemic Quorums (PIEQ)](./research/pieq/README.md) | Reference implementation, reproducibility tests, and evaluation harnesses for evidence certification and safety gating. |
+
+From the OpenKedge repository root, enter `research/epd-code` to run the EFD quick start. The EFD artifact uses Apache 2.0. [EFD quick start](./research/epd-code/README.md#quick-start) · [EFD license](./research/epd-code/LICENSE)
+
 ---
 
 ## 🚨 Why OpenKedge?

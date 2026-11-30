@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this artifact, cite the accompanying paper and the repository commit."
+title: "Epistemic Fault Domains Evaluation Artifact"
+type: software
+authors:
+  - family-names: He
+    given-names: Jun
+  - family-names: Yu
+    given-names: Deying
+repository-code: "https://github.com/openkedge/openkedge/tree/main/research/epd-code"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "The Illusion of Independent Quorums: Epistemic Fault Domains and Correlated Cognitive Failures in Agentic Quorums"
+  authors:
+    - family-names: He
+      given-names: Jun
+    - family-names: Yu
+      given-names: Deying
+  year: 2026

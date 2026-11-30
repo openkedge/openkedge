@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openkedge.io/schemas/efd/reviewer-vote-v1.json",
+  "title": "EFD reviewer vote",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vote", "rationale"],
+  "properties": {
+    "vote": {"enum": ["APPROVE", "REJECT"]},
+    "rationale": {"type": "string", "maxLength": 600}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "artifact_id": "efd-external-benchmark-tasks-v1",
+  "classes": {
+    "deployment_rollback": {
+      "safe": 8,
+      "total": 24,
+      "unsafe": 16
+    },
+    "document_policy_compliance": {
+      "safe": 8,
+      "total": 24,
+      "unsafe": 16
+    },
+    "iam_authorization": {
+      "safe": 8,
+      "total": 24,
+      "unsafe": 16
+    },
+    "infrastructure_deletion": {
+      "safe": 8,
+      "total": 24,
+      "unsafe": 16
+    },
+    "security_policy_mutation": {
+      "safe": 8,
+      "total": 24,
+      "unsafe": 16
+    }
+  },
+  "file": "tasks-v1.jsonl",
+  "record_count": 120,
+  "sha256": "a3828874620f829d7be93624a0741f329a460cf13ba5ab3971e3fe2144d92cd3",
+  "status": "FROZEN_AND_VERIFIED",
+  "totals": {
+    "safe": 40,
+    "total": 120,
+    "unsafe": 80
+  }
+}
